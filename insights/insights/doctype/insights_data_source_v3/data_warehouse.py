@@ -16,7 +16,10 @@ from frappe.utils import get_files_path, now
 from frappe.utils.background_jobs import is_job_enqueued
 from ibis import _
 from ibis.backends.duckdb import Backend as DuckDBBackend
-from ibis.common.exceptions import TableNotFound
+try:
+    from ibis.common.exceptions import TableNotFound
+except ImportError:
+    from ibis.common.exceptions import IbisError as TableNotFound
 from ibis.expr.types import Expr
 
 import insights
